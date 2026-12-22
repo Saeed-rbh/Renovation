@@ -21,6 +21,7 @@
 
 .service-hero-title {
     font-size: 3.5rem;
+    line-height: 1.15;
     color: var(--text-light);
     margin-top: 10px;
 }
@@ -85,4 +86,81 @@
     .service-hero-title {
         font-size: 2.5rem;
     }
+}
+
+/* Projects, FAQ and guides below the features */
+.service-extra h2 {
+    color: var(--chocolate);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.service-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.service-card-link {
+    display: block;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    color: inherit;
+    transition: var(--transition);
+}
+
+.service-card-link:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--glass-shadow);
+}
+
+.service-card-link img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.service-card-text {
+    display: grid;
+    gap: 4px;
+    padding: 16px 20px 20px;
+    color: var(--text-dim);
+}
+
+.service-card-text strong {
+    color: var(--chocolate);
+    font-size: 1.1rem;
+}
+
+.service-extra details {
+    border-bottom: 1px solid var(--glass-border);
+    padding: 16px 0;
+}
+
+.service-extra summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--chocolate);
+}
+
+.service-extra details p {
+    margin: 10px 0 0;
+    max-width: 75ch;
+    line-height: 1.7;
+}
+
+.service-guides {
+    display: grid;
+    gap: 12px;
+    padding-left: 20px;
+}
+
+.service-guides a {
+    color: var(--chocolate);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

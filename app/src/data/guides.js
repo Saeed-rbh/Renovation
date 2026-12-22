@@ -19,7 +19,7 @@ export const guides = [
         image: '/guides/basement-insulation-guide-spray-foam.jpg',
         imageAlt: 'White spray foam insulation filling the stud cavities of a wood-framed wall beside a concrete block foundation wall',
         imageCredit: { author: 'Photo-Flare', source: 'Flickr', sourceUrl: 'https://www.flickr.com/photos/106835844@N02/27172725365', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
-        relatedService: '/services/basement-finishing',
+        relatedService: { label: 'Basement Finishing', path: '/services/basement-finishing' },
         body: [
             { type: 'p', text: 'A basement in a Toronto house sits against cold, damp ground for most of the year. Insulate it well and you get a warmer, drier room that is cheaper to heat. Insulate it the wrong way and you can trap moisture against the foundation, which leads to musty smells, mould and finishes that have to be torn out. This guide compares the three most common choices, spray foam, rigid foam board and batts, and explains the moisture rules that matter more than the brand or product you pick.' },
             { type: 'h2', text: 'Why basement walls are different' },
