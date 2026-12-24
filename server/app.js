@@ -201,6 +201,18 @@ export function createApp({ pool, dataDir, publicOrigins, production = true, dis
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     res.sendFile(path.join(dataDir, 'objects', file.sha256));
   });
+  // Prerendered pages. A page can share its name with a folder (guides.html
+  // and guides/), and express.static would redirect to the folder and miss the
+  // page, so crawlers got the empty app shell. Look for the page file first.
+  // Both /guides and /guides/ are served directly, without a redirect: browsers
+  // may have cached the old permanent redirect to /guides/.
+  app.use((req, res, next) => {
+    const page = req.path.replace(/\/+$/, '');
+    if (!['GET', 'HEAD'].includes(req.method) || !page || path.extname(page) || /^\/(api|media)(\/|$)/.test(page)) return next();
+    res.sendFile(`${page.slice(1)}.html`, { root: distDir }, error => {
+      if (error && !res.headersSent) next();
+    });
+  });
   app.use(express.static(distDir, { extensions: ['html'], index: 'index.html' }));
   app.get('/{*route}', (req, res) => {
     if (req.path.startsWith('/api/') || req.path.startsWith('/media/')) return res.sendStatus(404);

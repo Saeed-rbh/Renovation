@@ -100,3 +100,28 @@ test('an empty target rejects traffic until its verified import completes', asyn
     await database.close();
   }
 });
+
+test('prerendered pages are served even when a folder has the same name', async () => {
+  const distDir = await mkdtemp(path.join(os.tmpdir(), 'renovation-dist-'));
+  await mkdir(path.join(distDir, 'guides/first'), { recursive: true });
+  await writeFile(path.join(distDir, 'index.html'), 'home page');
+  await writeFile(path.join(distDir, 'app-shell.html'), 'empty shell');
+  await writeFile(path.join(distDir, 'guides.html'), 'guides list');
+  await writeFile(path.join(distDir, 'guides/first.html'), 'first guide');
+  await writeFile(path.join(distDir, 'guides/first/photo.txt'), 'photo');
+  const pool = { query: async () => ({ rows: [] }) };
+  const app = createApp({ pool, dataDir: os.tmpdir(), distDir, publicOrigins: ['http://localhost'], production: false });
+  const server = app.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  try {
+    const expected = { '/': 'home page', '/guides': 'guides list', '/guides/': 'guides list', '/guides/first': 'first guide',
+      '/guides/first/': 'first guide', '/guides/first/photo.txt': 'photo', '/admin': 'empty shell', '/projects/new': 'empty shell' };
+    for (const [url, body] of Object.entries(expected)) {
+      const response = await fetch(origin + url, { redirect: 'manual' });
+      assert.equal(response.status, 200, url);
+      assert.equal(await response.text(), body, url);
+    }
+    assert.equal((await fetch(origin + '/media/missing')).status, 404);
+  } finally { server.close(); }
+});
