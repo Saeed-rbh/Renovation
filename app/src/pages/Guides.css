@@ -300,6 +300,44 @@
     margin: 6px 0 0;
 }
 
+/* Wide tables scroll sideways on phones instead of widening the page. */
+.guide-table {
+    overflow-x: auto;
+    margin: 24px 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    background: var(--glass-bg);
+}
+
+.guide-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.guide-table caption {
+    caption-side: bottom;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.guide-table th,
+.guide-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    min-width: 110px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.guide-table th {
+    color: var(--chocolate);
+    font-weight: 600;
+}
+
 .guide-faq details {
     border-bottom: 1px solid var(--glass-border);
     padding: 14px 0;

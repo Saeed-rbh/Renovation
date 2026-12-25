@@ -31,7 +31,7 @@ export const serviceExtras = {
     'basement-finishing': {
         name: 'Basement Finishing & Legal Basement Apartments',
         projects: ['20-boake-st', '602-appleby-line', '76-roxborough-lane'],
-        guides: ['basement-legalization-steps-toronto', 'basement-apartment-fire-separation', 'what-is-an-egress-window', 'basement-apartment-separate-entrance', 'basement-insulation-guide', 'underpinning-vs-bench-footing'],
+        guides: ['basement-finishing-cost-toronto', 'basement-legalization-steps-toronto', 'basement-apartment-fire-separation', 'what-is-an-egress-window', 'basement-apartment-separate-entrance', 'basement-insulation-guide', 'underpinning-vs-bench-footing'],
         faq: [
             { q: 'Can Homev legalize an existing basement apartment?', a: 'Yes. At 20 Boake St in Toronto we legalized and renovated a dated basement in a semi-detached home: fire separation from the main house, new egress windows in the bedrooms, interconnected smoke alarms, and a new kitchen, bathroom, floors and stairs.' },
             { q: 'What does a basement need to be a legal apartment in Toronto?', a: 'It needs a building permit, fire separation between the two units, a safe way out, a proper egress window in the bedrooms, and interconnected smoke alarms, with carbon monoxide alarms where they are required. Ceiling height and zoning also matter. Your permit drawings confirm what applies to your house.' },

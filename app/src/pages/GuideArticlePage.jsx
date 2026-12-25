@@ -51,6 +51,20 @@ const Block = ({ block }) => {
                     <p>{block.text}</p>
                 </aside>
             );
+        case 'table':
+            return (
+                <div className="guide-table" role="region" aria-label={block.caption} tabIndex={0}>
+                    <table>
+                        <caption>{block.caption}</caption>
+                        <thead><tr>{block.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                        <tbody>
+                            {block.rows.map(([label, ...cells]) => (
+                                <tr key={label}><th scope="row">{label}</th>{cells.map((c, i) => <td key={i}>{c}</td>)}</tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            );
         default:
             return <p>{block.text}</p>;
     }
