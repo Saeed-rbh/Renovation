@@ -1,18 +1,27 @@
+import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
-import Hero from '../components/Hero';
-import Services from '../components/Services';
+import HomeTour from '../components/HomeTour';
+import { HomeIntro, HomeBeforeAfter, HomeProjects, HomeServices, HomeContact } from '../components/HomeSections';
 import Operations from '../components/Operations';
-import Projects from '../components/Projects';
 import PageTransition from '../components/PageTransition';
+import './HomePage.css';
 
 const HomePage = () => {
     return (
         <PageTransition>
             <SEO fullTitle="Homev Construction | Renovation & Construction Contractor in Toronto & the GTA" />
-            <Hero />
-            <Services preview={true} />
-            <Operations />
-            <Projects preview={true} />
+            <Helmet>
+                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&display=swap" />
+            </Helmet>
+            <div className="hm">
+                <HomeTour />
+                <HomeIntro />
+                <HomeBeforeAfter />
+                <HomeProjects />
+                <Operations />
+                <HomeServices />
+                <HomeContact />
+            </div>
         </PageTransition>
     );
 };

@@ -8,17 +8,23 @@ const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const location = useLocation();
+    const isHome = location.pathname === '/';
+    // On the homepage the bar is see-through until the photo tour has scrolled past.
+    const [isOverTour, setIsOverTour] = useState(isHome);
 
     useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 50);
+            const tour = document.getElementById('home-tour');
+            setIsOverTour(isHome && (!tour || tour.getBoundingClientRect().bottom > 80));
         };
+        handleScroll();
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [isHome]);
 
     return (
-        <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
+        <header className={`header ${isHome && isOverTour ? 'over-tour' : isScrolled ? 'scrolled' : ''}`}>
             <div className="container header-container">
                 <div className="logo">
                     <Link to="/" className="logo-link">
@@ -41,8 +47,9 @@ const Header = () => {
                 </nav>
 
                 <div className="header-actions">
+                    {isHome && <a href="#talk" className="header-cta">Book a consultation</a>}
                     <a href={`tel:${PHONE_TEL}`} className="action-icon desktop-only" aria-label="Call Homev Construction"><Phone size={20} /></a>
-                    <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                    <button className="menu-toggle" aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} onClick={() => setIsMenuOpen(!isMenuOpen)}>
                         {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
                     </button>
                 </div>
