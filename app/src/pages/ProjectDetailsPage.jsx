@@ -138,7 +138,7 @@ const ProjectDetailsPage = () => {
                             <p>{project.description}</p>
                         </div>
 
-                        {project.comparisons && project.comparisons.length > 0 ? (
+                        {project.comparisons && project.comparisons.length > 0 && (
                             <div className="project-comparison">
                                 <h2 className="section-subtitle text-center">Transformation</h2>
                                 <div className="comparisons-list">
@@ -152,12 +152,6 @@ const ProjectDetailsPage = () => {
                                         </div>
                                     ))}
                                 </div>
-                            </div>
-                        ) : (
-                            // Debugging: If no comparisons, show message
-                            <div style={{ textAlign: 'center', padding: '40px', border: '1px dashed #555', borderRadius: '10px' }}>
-                                <p style={{ color: '#aaa' }}>No comparisons data found for this project.</p>
-                                <p style={{ fontSize: '0.8rem', color: '#666' }}>Admin: Please ensure you have added a slider and saved.</p>
                             </div>
                         )}
                     </div>
