@@ -31,7 +31,7 @@ export const serviceExtras = {
     'basement-finishing': {
         name: 'Basement Finishing & Legal Basement Apartments',
         projects: ['20-boake-st', '602-appleby-line', '76-roxborough-lane'],
-        guides: ['basement-finishing-cost-toronto', 'basement-legalization-steps-toronto', 'basement-apartment-fire-separation', 'what-is-an-egress-window', 'basement-apartment-separate-entrance', 'basement-insulation-guide', 'underpinning-vs-bench-footing'],
+        guides: ['basement-finishing-cost-toronto', 'basement-legalization-steps-toronto', 'basement-apartment-fire-separation', 'what-is-an-egress-window', 'basement-apartment-separate-entrance', 'basement-insulation-guide', 'foundation-waterproofing-guide', 'sump-pump-backwater-valve-guide', 'underpinning-vs-bench-footing'],
         faq: [
             { q: 'Can Homev legalize an existing basement apartment?', a: 'Yes. At 20 Boake St in Toronto we legalized and renovated a dated basement in a semi-detached home: fire separation from the main house, new egress windows in the bedrooms, interconnected smoke alarms, and a new kitchen, bathroom, floors and stairs.' },
             { q: 'What does a basement need to be a legal apartment in Toronto?', a: 'It needs a building permit, fire separation between the two units, a safe way out, a proper egress window in the bedrooms, and interconnected smoke alarms, with carbon monoxide alarms where they are required. Ceiling height and zoning also matter. Your permit drawings confirm what applies to your house.' },
@@ -53,7 +53,7 @@ export const serviceExtras = {
     'structural-work-beam-installation': {
         name: 'Load-Bearing Wall Removal & Beam Installation',
         projects: ['602-appleby-line'],
-        guides: ['renovations-that-need-a-building-permit-toronto', 'underpinning-vs-bench-footing', 'home-additions-guide'],
+        guides: ['removing-a-load-bearing-wall-toronto', 'renovations-that-need-a-building-permit-toronto', 'underpinning-vs-bench-footing', 'home-additions-guide'],
         faq: [
             { q: 'Can a load-bearing wall be removed?', a: 'Usually, yes, if a properly sized beam and posts carry the load down to the foundation. At 602 Appleby Line in Burlington we removed multiple load-bearing walls and installed engineered LVL beams to open up the main floor.' },
             { q: 'Do I need a permit to remove a wall in Toronto?', a: 'You need a building permit to remove or change a load-bearing wall. A truly non-structural wall may not need one, but walls often hide ducts, plumbing or fire separations, so have it checked first.' },
