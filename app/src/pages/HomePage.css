@@ -69,7 +69,7 @@
 .hm-list a:hover{padding-left:20px;color:var(--bronze)}
 .hm-list a::after{content:"→";font-size:.8em}
 
-.hm /* The site-wide Construction / Renovation / Investment panels, in this page's type. */
+/* The site-wide Construction / Renovation / Investment panels, in this page's type. */
 .hm .operations-section .op-content h2{font-size:clamp(20px,2vw,32px);letter-spacing:.04em}
 .hm .hm-talk{background:var(--deep)}
 .hm .hm-talk h2{font-size:clamp(38px,7vw,100px);font-weight:300;max-width:11em}
