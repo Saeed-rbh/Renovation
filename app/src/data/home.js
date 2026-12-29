@@ -18,7 +18,7 @@ export const featuredProjects = [
     { slug: '200-bingham-ave', image: 'bingham', name: '200 Bingham Ave', city: 'East York', alt: 'White kitchen with an island' },
     { slug: '14-foundry-ave', image: 'foundry', name: '14 Foundry Ave', city: 'Toronto', alt: 'Kitchen with a stone-look peninsula' },
     { slug: '76-roxborough-lane', image: 'roxborough', name: '76 Roxborough Lane', city: 'Thornhill', alt: 'White kitchen with a stainless range' },
-    { slug: '90-mcrea-drive', image: 'mcrea', name: '90 Mcrea Drive', city: 'East York', alt: 'Living room with a fireplace' },
+    { slug: '90-mcrea-drive', image: 'mcrea-kitchen', name: '90 Mcrea Drive', city: 'East York', alt: 'Galley kitchen with navy cabinets and marble-look counters' },
     { slug: '1531-arcadia-sq', image: 'arcadia', name: '1531 Arcadia Sq', city: 'Pickering', alt: 'White kitchen with glass cabinets' },
 ];
 
